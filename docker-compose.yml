@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  #The FastAPI Backend
+  backend:
+    # Build the docker image using the Dockerfile located in the root folder
+    build: .
+    # This is used for map the port 8000 inside the container
+    ports:
+      - "8000:8000"
+    # Passing the environment variables to the container
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+
+  # The Frontend Static File Server
+  frontend:
+    # Using a clean & lightweight Python image 
+    image: python:3.12-slim
+    # Map port 8080 on our computer to port 8080 inside this container
+    ports:
+      - "8080:8080"
+    # Mount the local frontend directory into the container in real-time
+    volumes:
+      - ./frontend:/app/frontend
+    # Set the working directory to where our files are mounted
+    working_dir: /app/frontend
+    # Use Python's built-in simple HTTP server to serve index.html
+    command: python -m http.server 8080
