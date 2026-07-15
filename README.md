@@ -1,4 +1,4 @@
-# Demo Chatbot (Docker + FastAPI + Gemini)
+# Demo Chatbot (Docker + FastAPI + Mock API)
 
 A simple chatbot project built for implementing Docker.
 
@@ -37,7 +37,7 @@ Demo_Chatbot/
 docker compose up --build
 ```
 
-It opens,
+# It opens,
 
 Frontend:
 
